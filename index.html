@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide TP R1.08</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#18181b,#ececee);--mute:light-dark(#5b5d66,#a3a5ad);--line:light-dark(#e3e3e7,#2a2b30);--soft:light-dark(#f6f5f3,#1a1b1f);--red:light-dark(#c70036,#ff4d7a);--term:#16171b;--termink:#e8e8ea;--ok:light-dark(#0d7a4f,#4cd39b);--warn:light-dark(#fff1f3,#2a1419)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}code{overflow-wrap:anywhere;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.top{background:var(--red);color:#fff}
+.top h1{font-size:clamp(32px,5vw,50px);font-weight:700;letter-spacing:-.01em}
+.top p{max-width:62ch;margin:14px 0 0;font-size:17px;opacity:.95}
+.meter{margin-top:26px;background:rgba(255,255,255,.25);border-radius:99px;height:14px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .4s}
+.mtxt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.mtxt button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:6px 12px;font:inherit;min-height:36px;cursor:pointer}
+.nav{position:static;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:calc(860px + 10vw);margin:0 auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;background:var(--soft)}
+.nav a:hover,.nav a:focus-visible{background:var(--red);color:#fff;outline:none}
+.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}
+.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;color:var(--mute);font-size:14px}.tbl td.n{text-align:right;white-space:nowrap;font-weight:600}
+.lead{color:var(--mute);margin:10px 0 0;max-width:65ch}
+.note{font-size:13.5px;color:var(--mute);margin-top:10px}
+.part{border-top:1px solid var(--line)}
+.part h2{font-size:clamp(28px,3.6vw,36px);display:flex;gap:14px;align-items:baseline}
+.part h2 b{color:var(--red);font-weight:700}
+.steps{list-style:none;padding:0;margin:22px 0 0;counter-reset:s}
+.step{counter-increment:s;position:relative;padding:14px 0 14px 52px;border-bottom:1px dashed var(--line)}
+.step::before{content:counter(s);position:absolute;left:0;top:13px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:15px}
+.step.done::before{content:"✓";background:var(--ok);color:#fff}
+.step label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600}
+.step input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok);flex:none}
+.step.done label span{color:var(--mute);text-decoration:line-through}
+.step p{margin:6px 0 0;color:var(--mute);font-size:15.5px}
+.cmd{position:relative;margin:10px 0 0}
+.cmd pre{background:var(--term);color:var(--termink);border-radius:10px;padding:14px 16px;padding-right:76px;margin:0;font-size:14.5px;line-height:1.55}
+.cmd pre .c{color:#8b8e98}
+.cmd button{position:absolute;top:8px;right:8px;background:#2c2e35;color:#e8e8ea;border:0;border-radius:6px;padding:6px 10px;font:13px "IBM Plex Sans",sans-serif;min-height:32px;cursor:pointer}
+.cmd button:focus-visible,.step input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.check,.trap{margin-top:18px;padding:14px 16px;border-radius:10px;font-size:15.5px}
+.check{background:var(--soft)}.trap{background:var(--warn);border-left:4px solid var(--red)}
+.check strong,.trap strong{display:block;margin-bottom:4px}
+.check ul,.trap ul{margin:0;padding-left:20px}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+<h1>Réussir le TP R1.08 en 2 heures</h1>
+<p>Le déroulé complet sur une VM Debian 13, de l'installation au script Bash. Coche chaque étape quand elle est faite : ta progression reste enregistrée dans ce navigateur.</p>
+<div class="meter" aria-hidden="true"><i id="bar"></i></div>
+<div class="mtxt"><span id="count">0 étape faite</span><button id="reset" type="button">Tout décocher</button></div>
+</div></header>
+<nav class="nav"><div class="scroll">
+<a href="#temps">Budget temps</a><a href="#install">1. Installation</a><a href="#paquets">2. Paquets</a><a href="#users">3. Utilisateurs</a><a href="#apache">4. Apache + PHP</a><a href="#web">5. Arborescence web</a><a href="#wget">6. wget et liens</a><a href="#shell">7. Alias et PATH</a><a href="#script">8. Script date</a><a href="#droits">9. Droits fins</a><a href="#pieges">Pièges</a>
+</div></nav>
+<section class="band" id="temps"><div class="wrap">
+<h2 style="font-size:32px">Budget temps</h2>
+<p class="lead">Si une étape résiste, passe à la suivante et reviens-y à la fin. Une étape terminée rapporte plus qu'une étape parfaite à moitié faite.</p>
+<table class="tbl"><thead><tr><th>Partie</th><th style="text-align:right">Minutes</th></tr></thead><tbody>
+<tr><td>1. Installation et réglages de base</td><td class="n">30</td></tr>
+<tr><td>2. Mises à jour et paquets</td><td class="n">10</td></tr>
+<tr><td>3. Utilisateurs, groupes, permissions</td><td class="n">15</td></tr>
+<tr><td>4. Apache + PHP</td><td class="n">15</td></tr>
+<tr><td>5. Arborescence web</td><td class="n">15</td></tr>
+<tr><td>6. wget, liens, tree</td><td class="n">10</td></tr>
+<tr><td>7. Alias et PATH</td><td class="n">10</td></tr>
+<tr><td>8. Script Bash avec date</td><td class="n">10</td></tr>
+<tr><td>Marge et relecture</td><td class="n">5</td></tr>
+</tbody></table>
+<p class="note">Répartition proposée à titre indicatif ; adapte-la aux consignes du sujet. La partie 9 concerne le tiers-temps.</p>
+</div></section>
+<section class="band part" id="install"><div class="wrap">
+<h2><b>1</b> Installer Debian</h2>
+<p class="lead">VM VirtualBox : 2 Go de RAM, 2 processeurs, disque de 20 Go, réseau NAT. Cocher « Ignorer l'installation automatique ».</p>
+<ol class="steps">
+<li class="step"><label><input type="checkbox"><span>Démarrer sur l'ISO et choisir « Graphical install »</span></label><p>Agir vite : sans touche pressée, l'option « speech synthesis » peut se lancer.</p></li>
+<li class="step"><label><input type="checkbox"><span>Langue, pays, clavier : Français</span></label><p>Le réseau se configure seul en DHCP.</p></li>
+<li class="step"><label><input type="checkbox"><span>Nom de machine et domaine</span></label><p>Mettre le nom demandé par le sujet. Domaine : vide sauf consigne.</p></li>
+<li class="step"><label><input type="checkbox"><span>Créer les deux comptes : root, puis l'utilisateur</span></label><p>Identifiant en minuscules, sans espace. Noter les deux mots de passe.</p></li>
+<li class="step"><label><input type="checkbox"><span>Partitionner : assisté, disque entier, « Partition /home séparée »</span></label><p>Le résumé doit montrer <code>/</code> (ext4), <code>swap</code> et <code>/home</code> (ext4). Puis « Terminer le partitionnement » → Oui.</p></li>
+<li class="step"><label><input type="checkbox"><span>Logiciels : décocher les bureaux, cocher « serveur SSH » et « utilitaires usuels »</span></label><p>Ne pas cocher « serveur web » : Apache s'installe à la main au point 4.</p></li>
+<li class="step"><label><input type="checkbox"><span>GRUB : Oui, sur /dev/sda, puis redémarrer</span></label><p>Si le menu d'installation revient, retirer l'ISO dans Configuration → Stockage.</p></li>
+<li class="step"><label><input type="checkbox"><span>Se connecter et vérifier le réseau</span></label>
+<div class="cmd"><pre>whoami
+ip a                      <span class="c"># ligne inet de enp0s3</span>
+ping -c 3 deb.debian.org</pre></div></li>
+</ol>
+<div class="check"><strong>Vérifier</strong><ul><li>L'invite affiche <code>utilisateur@machine:~$</code>.</li><li><code>ip a</code> montre une adresse (10.0.2.15 en NAT).</li></ul></div>
+<div class="trap"><strong>Piège</strong><ul><li>Formater = <code>mkfs.ext4</code>, vérifier = <code>fsck</code> (jamais sur une partition montée).</li></ul></div>
+</div></section>
+<section class="band part" id="paquets"><div class="wrap">
+<h2><b>2</b> Mettre à jour et installer</h2>
+<p class="lead">Tout se fait en root. L'invite passe de <code>$</code> à <code>#</code>.</p>
+<ol class="steps">
+<li class="step"><label><input type="checkbox"><span>Devenir root</span></label>
+<div class="cmd"><pre>su -</pre></div><p>Sur Debian, <code>sudo</code> ne marche pas si un mot de passe root a été défini.</p></li>
+<li class="step"><label><input type="checkbox"><span>Mettre à jour : catalogue d'abord, paquets ensuite</span></label>
+<div class="cmd"><pre>apt update
+apt upgrade</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Installer les outils du TP</span></label>
+<div class="cmd"><pre>apt install tree wget curl</pre></div><p>« [O/n] » : la majuscule est le choix par défaut, Entrée suffit.</p></li>
+</ol>
+<div class="check"><strong>À connaître</strong><ul><li><code>apt remove</code> désinstalle ; <code>apt purge</code> supprime aussi la configuration.</li><li><code>apt search mot</code> cherche un paquet. Dépôts : <code>/etc/apt/sources.list</code>.</li></ul></div>
+</div></section>
+<section class="band part" id="users"><div class="wrap">
+<h2><b>3</b> Utilisateurs, groupes, permissions</h2>
+<ol class="steps">
+<li class="step"><label><input type="checkbox"><span>Créer le groupe et les utilisateurs</span></label>
+<div class="cmd"><pre>addgroup web
+adduser alice             <span class="c"># Entrée pour les infos facultatives</span>
+adduser bob</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Ajouter chaque utilisateur au groupe, un par commande</span></label>
+<div class="cmd"><pre>adduser alice web
+adduser bob web
+id alice</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Dossier partagé : créer → propriétaire → droits</span></label>
+<div class="cmd"><pre>mkdir /srv/projet
+chown root:web /srv/projet
+chmod 2770 /srv/projet    <span class="c"># 2 = SGID</span>
+ls -ld /srv/projet        <span class="c"># drwxrws---</span></pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Tester avec un membre du groupe</span></label>
+<div class="cmd"><pre>su - alice
+touch /srv/projet/test.txt
+ls -l /srv/projet         <span class="c"># groupe = web</span>
+exit</pre></div></li>
+</ol>
+<div class="trap"><strong>Pièges</strong><ul><li><code>chown</code> = propriétaire (<code>root:web</code>) ; <code>u=</code> ne sert qu'à <code>chmod</code>.</li><li>4-2-1 = SUID-SGID-sticky. Le <code>s</code> doit être dans le bloc du groupe.</li><li><code>su - alice</code> : le tiret est séparé du nom.</li></ul></div>
+</div></section>
+<section class="band part" id="apache"><div class="wrap">
+<h2><b>4</b> Apache + PHP</h2>
+<ol class="steps">
+<li class="step"><label><input type="checkbox"><span>Installer</span></label>
+<div class="cmd"><pre>apt install apache2 php libapache2-mod-php</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Vérifier le service</span></label>
+<div class="cmd"><pre>systemctl status apache2  <span class="c"># active (running), q pour sortir</span>
+curl -s localhost | grep title</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Tester PHP puis supprimer le test</span></label>
+<div class="cmd"><pre>echo '&lt;?php phpinfo(); ?&gt;' &gt; /var/www/html/info.php
+curl -s localhost/info.php | grep "PHP Version"
+rm /var/www/html/info.php</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Créer la page d'accueil en PHP</span></label>
+<div class="cmd"><pre>rm /var/www/html/index.html
+nano /var/www/html/index.php</pre></div>
+<p>Contenu : <code>&lt;h1&gt;Bienvenue&lt;/h1&gt;&lt;p&gt;Nous sommes le &lt;?php echo date("d/m/Y"); ?&gt;&lt;/p&gt;</code>, puis <code>curl localhost</code>.</p></li>
+</ol>
+<div class="check"><strong>À connaître</strong><ul><li>Pages : <code>/var/www/html/</code>. Apache tourne sous <code>www-data</code>. Config : <code>/etc/apache2/</code>.</li><li><code>index.html</code> passe avant <code>index.php</code>.</li><li>Après une modification de config : <code>systemctl restart apache2</code>.</li></ul></div>
+</div></section>
+<section class="band part" id="web"><div class="wrap">
+<h2><b>5</b> Arborescence web</h2>
+<ol class="steps">
+<li class="step"><label><input type="checkbox"><span>Créer l'arborescence en une commande</span></label>
+<div class="cmd"><pre>mkdir -p /var/www/html/projet/{css,images,admin}</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Propriétaire sur tout le contenu</span></label>
+<div class="cmd"><pre>chown -R www-data:www-data /var/www/html/projet</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Le général d'abord, l'exception ensuite</span></label>
+<div class="cmd"><pre>chmod -R 755 /var/www/html/projet
+chmod 700 /var/www/html/projet/admin</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Vérifier</span></label>
+<div class="cmd"><pre>tree -pug /var/www/html</pre></div></li>
+</ol>
+<div class="trap"><strong>Pièges</strong><ul><li>Chemins absolus : depuis <code>/root</code>, <code>projet</code> seul n'existe pas.</li><li>Ordre de chmod : droits puis fichier. « Et son contenu » = <code>-R</code>.</li><li>www-data doit avoir <code>r</code> sur le fichier et <code>x</code> sur chaque dossier, sinon 403.</li></ul></div>
+</div></section>
+<section class="band part" id="wget"><div class="wrap">
+<h2><b>6</b> wget, liens, tree</h2>
+<ol class="steps">
+<li class="step"><label><input type="checkbox"><span>Télécharger dans un dossier, ou sous un nom choisi</span></label>
+<div class="cmd"><pre>wget -P /var/www/html/projet https://www.gnu.org/licenses/gpl-3.0.txt
+wget -O /var/www/html/projet/licence.txt https://www.gnu.org/licenses/gpl-3.0.txt</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Lien symbolique : cible d'abord, nom du lien ensuite</span></label>
+<div class="cmd"><pre>ln -s /var/www/html/projet /var/www/html/site
+curl -s localhost/site/licence.txt | head -5</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Vérifier</span></label>
+<div class="cmd"><pre>tree -pug /var/www/html   <span class="c"># site -&gt; /var/www/html/projet</span></pre></div></li>
+</ol>
+<div class="check"><strong>À connaître</strong><ul><li>Lien dur : <code>ln cible nom</code>, pas sur un dossier, même inode.</li><li>Un fichier appartient à celui qui le crée : téléchargé en root = appartient à root.</li></ul></div>
+</div></section>
+<section class="band part" id="shell"><div class="wrap">
+<h2><b>7</b> Alias et PATH</h2>
+<p class="lead">En utilisateur normal : <code>exit</code> pour quitter root.</p>
+<ol class="steps">
+<li class="step"><label><input type="checkbox"><span>Ajouter les alias et le PATH à la fin de ~/.bashrc</span></label>
+<div class="cmd"><pre>nano ~/.bashrc</pre></div>
+<div class="cmd"><pre>alias ll='ls -l'
+alias rm='rm -i'
+export PATH=$PATH:$HOME/bin</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Recharger et vérifier</span></label>
+<div class="cmd"><pre>source ~/.bashrc
+alias
+echo $PATH</pre></div></li>
+</ol>
+<div class="trap"><strong>Pièges</strong><ul><li><code>alias ll='ls -l'</code> : un espace après <code>alias</code>, aucun autour du <code>=</code>.</li><li><code>.bashrc</code> commence par un point (pas une virgule). Tab complète le nom.</li><li><code>PATH=~/bin</code> sans <code>$PATH</code> écrase tout.</li></ul></div>
+</div></section>
+<section class="band part" id="script"><div class="wrap">
+<h2><b>8</b> Script Bash avec date</h2>
+<ol class="steps">
+<li class="step"><label><input type="checkbox"><span>Créer le dossier, puis le fichier avec nano (jamais mkdir pour un fichier)</span></label>
+<div class="cmd"><pre>mkdir -p ~/bin
+nano ~/bin/info.sh</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Écrire le script</span></label>
+<div class="cmd"><pre>#!/bin/bash
+jour=$(date +%d/%m/%Y)
+heure=$(date +%H:%M)
+echo "Bonjour $USER"
+echo "Nous sommes le $jour et il est $heure"
+echo "Ton dossier personnel est $HOME"</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Rendre exécutable et lancer</span></label>
+<div class="cmd"><pre>chmod u+x ~/bin/info.sh
+cd /tmp
+info.sh</pre></div></li>
+<li class="step"><label><input type="checkbox"><span>Si le script doit servir à tous les utilisateurs (en root)</span></label>
+<div class="cmd"><pre>cp /home/rtp/bin/info.sh /usr/local/bin/
+chmod 755 /usr/local/bin/info.sh</pre></div></li>
+</ol>
+<div class="check"><strong>Formats de date</strong><ul><li><code>%d</code> jour · <code>%m</code> mois · <code>%Y</code> année · <code>%H</code> heure · <code>%M</code> minutes · <code>%S</code> secondes.</li><li><code>$var</code> = une variable · <code>$(cmd)</code> = le résultat d'une commande · <code>'texte'</code> = rien n'est remplacé.</li></ul></div>
+</div></section>
+<section class="band part" id="droits"><div class="wrap">
+<h2><b>9</b> Droits fins (tiers-temps)</h2>
+<table class="tbl"><thead><tr><th>Valeur</th><th>Sens</th></tr></thead><tbody>
+<tr><td class="n" style="text-align:left">r=4 · w=2 · x=1</td><td>7 = rwx, 6 = rw-, 5 = r-x, 4 = r--</td></tr>
+<tr><td class="n" style="text-align:left">4000 SUID</td><td><code>s</code> dans le bloc u : le programme tourne avec les droits du propriétaire</td></tr>
+<tr><td class="n" style="text-align:left">2000 SGID</td><td><code>s</code> dans le bloc g : les fichiers prennent le groupe du dossier</td></tr>
+<tr><td class="n" style="text-align:left">1000 sticky</td><td><code>t</code> dans le bloc o : chacun ne supprime que ses fichiers</td></tr>
+<tr><td class="n" style="text-align:left">Dossier</td><td><code>r</code> lister · <code>w</code> créer et supprimer · <code>x</code> entrer</td></tr>
+</tbody></table>
+</div></section>
+<section class="band part" id="pieges"><div class="wrap">
+<h2 style="font-size:32px">Les réflexes qui sauvent des points</h2>
+<ol class="steps">
+<li class="step"><label><input type="checkbox"><span>Lire la consigne jusqu'au bout : chemins absolus, nombre de commandes, format exact</span></label></li>
+<li class="step"><label><input type="checkbox"><span>Regarder l'invite avant chaque commande : qui (<code>$</code> ou <code>#</code>) et où</span></label></li>
+<li class="step"><label><input type="checkbox"><span>Lire le message d'erreur</span></label><p>« introuvable » = orthographe · « Aucun fichier ou dossier » = chemin · « Permission non accordée » = droits ou pas root.</p></li>
+<li class="step"><label><input type="checkbox"><span>Vérifier après chaque modification</span></label><p><code>ls -l</code>, <code>ls -ld</code>, <code>tree -pug</code>, <code>id</code>, <code>curl localhost</code>.</p></li>
+<li class="step"><label><input type="checkbox"><span>Au début du TP, tester <code>&lt;</code>, <code>&gt;</code> et <code>|</code> au clavier</span></label><p>Secours : clavier logiciel VirtualBox en « Deutsch T1 », touche entre Shift et la première lettre.</p></li>
+</ol>
+</div></section>
+<script>
+{
+const KEY='guide-tp-r108';
+const boxes=[...document.querySelectorAll('.step input')];
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){saved=[]}
+const bar=document.getElementById('bar'),count=document.getElementById('count');
+function render(){
+  let n=0;
+  boxes.forEach(b=>{b.closest('.step').classList.toggle('done',b.checked);if(b.checked)n++});
+  bar.style.width=(boxes.length?n/boxes.length*100:0)+'%';
+  count.textContent=n+(n>1?' étapes faites':' étape faite')+' sur '+boxes.length;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',()=>{render();save()})});
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);render();save()});
+document.querySelectorAll('.cmd').forEach(c=>{
+  const btn=document.createElement('button');btn.type='button';btn.textContent='Copier';
+  btn.addEventListener('click',async()=>{
+    const txt=c.querySelector('pre').innerText.split('\n').map(l=>l.replace(/\s+#.*$/,'')).join('\n').trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copié'}catch(e){btn.textContent='Sélectionne le texte'}
+    setTimeout(()=>btn.textContent='Copier',1600);
+  });
+  c.appendChild(btn);
+});
+render();
+}
+</script>
+</body>
+</html>
